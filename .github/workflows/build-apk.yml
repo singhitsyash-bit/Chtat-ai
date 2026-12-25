@@ -21,17 +21,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      - name: Find and extract Android project
+        run: |
+          mkdir -p android-project
+          unzip -o MyAIAssistant_Android_Starter.zip -d android-project
+          find android-project -name gradlew -type f
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug
+        run: |
+          chmod +x $(find android-project -name gradlew -type f | head -n 1)
+          cd $(dirname $(find android-project -name gradlew -type f | head -n 1))
+          ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MyAI-Assistant-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: android-project/**/app/build/outputs/apk/debug/*.apk
