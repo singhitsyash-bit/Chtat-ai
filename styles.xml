@@ -1,0 +1,7 @@
+<resources>
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#4558D4</item>
+        <item name="colorPrimaryVariant">#3043B5</item>
+        <item name="colorSecondary">#03DAC5</item>
+    </style>
+</resources>
